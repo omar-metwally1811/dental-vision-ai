@@ -1,0 +1,19 @@
+project_name: dental_vision_ai
+run_name: unet_efficientnetb4_v1
+num_classes: 15
+image_size: 512
+epochs: 150
+batch_size: 8
+patience: 20
+warmup_epochs: 5
+seed: 42
+lr: 0.001
+weight_decay: 0.0001
+encoder_lr_factor: 0.1
+eta_min_factor: 0.01
+loss: {focal_weight: 0.5, dice_weight: 0.5, aux_weight: 0.4}
+checkpoint_dir: checkpoints/
+mlflow_tracking_uri: http://localhost:5000
+device: auto
+num_workers: 4
+amp: true

@@ -1,0 +1,21 @@
+path: data/
+train: annotations/yolo/train
+val: annotations/yolo/val
+test: annotations/yolo/test
+nc: 15
+names:
+  0: caries_enamel
+  1: caries_dentin
+  2: caries_pulp
+  3: periodontal_mild
+  4: periodontal_moderate
+  5: periodontal_severe
+  6: bone_loss
+  7: impacted_wisdom
+  8: missing_tooth
+  9: tooth_present
+  10: orthodontic_crowding
+  11: orthodontic_spacing
+  12: root_canal_treated
+  13: crown_present
+  14: implant

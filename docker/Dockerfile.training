@@ -1,0 +1,9 @@
+FROM pytorch/pytorch:2.2.0-cuda12.1-cudnn8-runtime
+WORKDIR /workspace
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 libsm6 libxext6 libxrender-dev && rm -rf /var/lib/apt/lists/*
+COPY requirements.txt .
+RUN pip install --upgrade pip && pip install -r requirements.txt
+COPY . .
+ENV PYTHONPATH=/workspace
+CMD ["python", "scripts/train_model.py", "--model", "unet", "--config", "configs/unet_config.yaml"]

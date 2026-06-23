@@ -1,0 +1,5 @@
+{"info":{"description":"DentalVision AI v1.0"},"categories":[
+{"id":0,"name":"caries_enamel"},{"id":1,"name":"caries_dentin"},
+{"id":6,"name":"bone_loss"},{"id":9,"name":"tooth_present"}],
+"images":[{"id":1,"file_name":"panoramic_0001.png","width":2048,"height":1024,"study_type":"panoramic"}],
+"annotations":[{"id":1,"image_id":1,"category_id":1,"bbox":[420,180,45,60],"area":2700,"iscrowd":0,"tooth_number":16,"severity":"moderate"}]}

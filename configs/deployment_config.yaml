@@ -1,0 +1,8 @@
+yolo_weights: models/yolov11_dental.pt
+unet_weights: models/unet_dental.pth
+num_classes: 15
+image_size: 512
+device: auto
+conf_threshold: 0.30
+iou_threshold: 0.45
+generate_explanation: true

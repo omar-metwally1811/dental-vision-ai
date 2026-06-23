@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Model weights (too large for GitHub)
+weights/
+*.pt
+*.pth
+*.onnx
+checkpoints/*.pt
+checkpoints/*.pth
+models/*.pt
+
+# Uploaded X-rays (patient data — never commit)
+uploads/
+
+# Runtime / generated data
+mlflow/mlruns/
+results/
+.cache/
+
+# Raw and processed datasets (too large for GitHub)
+data/raw/
+data/processed/
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Docker volumes
+pgdata/

@@ -1,0 +1,82 @@
+version: "3.9"
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://dental:dental123@db:5432/dentalvision
+      - MODEL_YOLO_WEIGHTS=/app/models/yolov11_dental.pt
+      - MODEL_UNET_WEIGHTS=/app/models/unet_dental.pth
+      - SECRET_KEY=${SECRET_KEY:-dev-key-change-in-prod}
+      - DEPLOYMENT_CONFIG=configs/deployment_config.yaml
+    volumes:
+      - ../models:/app/models:ro
+      - dental_uploads:/app/uploads
+      - dental_results:/app/results
+      - ../src:/app/src
+      - ../api:/app/api
+      - ../configs:/app/configs
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000/api/v1
+    volumes:
+      - ../dashboard:/app/dashboard
+      - ../src:/app/src
+      - ../.streamlit:/app/.streamlit
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=dentalvision
+      - POSTGRES_USER=dental
+      - POSTGRES_PASSWORD=dental123
+    volumes:
+      - dental_db:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dental -d dentalvision"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.11.0
+    command: >
+      mlflow server
+        --backend-store-uri sqlite:////mlruns/mlflow.db
+        --default-artifact-root /mlruns/artifacts
+        --host 0.0.0.0 --port 5000
+    ports:
+      - "5001:5000"
+    volumes:
+      - mlflow_runs:/mlruns
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  dental_db:
+  dental_uploads:
+  dental_results:
+  mlflow_runs:
