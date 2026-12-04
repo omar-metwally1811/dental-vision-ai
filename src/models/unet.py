@@ -24,8 +24,11 @@ class DentalUNet(nn.Module):
         self.num_classes=num_classes
         bb=efficientnet_b4(weights=EfficientNet_B4_Weights.DEFAULT if pretrained else None)
         f=bb.features
-        self.enc1=f[:2]; self.enc2=f[2:4]; self.enc3=f[4:6]; self.enc4=f[6:8]
-        self.bottleneck=nn.Sequential(f[8],nn.Conv2d(1792,512,1))
+        # Encoder stages (EfficientNet-B4 output for a 512x512 input):
+        #   enc1 -> 24ch @1/2, enc2 -> 32ch @1/4, enc3 -> 56ch @1/8, enc4 -> 160ch @1/16
+        self.enc1=f[:2]; self.enc2=f[2]; self.enc3=f[3]; self.enc4=f[4:6]
+        # Bottleneck: remaining stages -> 1792ch @1/32, projected to 512ch
+        self.bottleneck=nn.Sequential(f[6:9],nn.Conv2d(1792,512,1))
         self.dec4=DecoderBlock(512,160,256); self.dec3=DecoderBlock(256,56,128)
         self.dec2=DecoderBlock(128,32,64);  self.dec1=DecoderBlock(64,24,32)
         self.final_up=nn.ConvTranspose2d(32,32,2,stride=2)
